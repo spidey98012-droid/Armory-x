@@ -1,0 +1,1755 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STARK ARMORY X | ADVANCED AI ARMORY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a1a, #001a2a);
+            color: #87ceeb;
+            min-height: 100vh;
+            overflow-x: hidden;
+            touch-action: pan-y;
+        }
+
+        /* Entrance Screen */
+        #entrance-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #001a33 0%, #000000 100%);
+            z-index: 1000;
+            border: 3px solid #87ceeb;
+        }
+
+        .app-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #87ceeb;
+            text-shadow: 0 0 15px #87ceeb;
+            letter-spacing: 1px;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .mode-btn {
+            padding: 1.2rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ironman-btn {
+            background: linear-gradient(45deg, #ff6b00, #ffd700);
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .spiderman-btn {
+            background: linear-gradient(45deg, #d10000, #8b0000);
+            color: white;
+            box-shadow: 0 0 15px rgba(209, 0, 0, 0.5);
+        }
+
+        .mode-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px currentColor;
+        }
+
+        .welcome-message {
+            font-size: 0.9rem;
+            text-align: center;
+            color: #87ceeb;
+            text-shadow: 0 0 8px #87ceeb;
+            max-width: 400px;
+            line-height: 1.4;
+        }
+
+        /* Main App Container */
+        #app-container {
+            display: none;
+            min-height: 130vh;
+            padding: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Top Section */
+        .top-section {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(135, 206, 235, 0.05);
+            border-radius: 12px;
+            border: 2px solid #87ceeb;
+        }
+
+        .mode-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            color: #87ceeb;
+            text-shadow: 0 0 12px #87ceeb;
+            text-transform: uppercase;
+        }
+
+        .switch-mode-btn {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.8rem;
+            background: rgba(135, 206, 235, 0.1);
+            border: 2px solid #87ceeb;
+            color: #87ceeb;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .switch-mode-btn:hover {
+            background: #87ceeb;
+            color: #000;
+        }
+
+        .personal-message {
+            font-size: 0.9rem;
+            color: #87ceeb;
+            text-shadow: 0 0 6px #87ceeb;
+            font-style: italic;
+        }
+
+        /* Voice Control Section */
+        .voice-control-section {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(135, 206, 235, 0.05);
+            border-radius: 10px;
+            border: 1px solid #87ceeb;
+        }
+
+        .voice-control-group {
+            text-align: center;
+        }
+
+        .voice-control-title {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: #87ceeb;
+            text-transform: uppercase;
+        }
+
+        .mic-btn, .ai-voice-btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .mic-btn {
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff4444;
+            color: #ff4444;
+        }
+
+        .mic-btn:hover {
+            background: rgba(255, 0, 0, 0.3);
+        }
+
+        .mic-btn.listening {
+            background: #ff4444;
+            color: white;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 20px #ff4444;
+        }
+
+        .ai-voice-btn {
+            background: rgba(135, 206, 235, 0.2);
+            border: 2px solid #87ceeb;
+            color: #87ceeb;
+        }
+
+        .ai-voice-btn:hover {
+            background: rgba(135, 206, 235, 0.3);
+        }
+
+        .ai-voice-btn.active {
+            background: #87ceeb;
+            color: #000;
+            box-shadow: 0 0 15px #87ceeb;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Voice Status Indicator */
+        .voice-status {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: #00ff00;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        .voice-status.listening {
+            animation: pulse 1s infinite;
+        }
+
+        /* Middle Section - Vertical Layout */
+        .middle-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Suit Gallery - Horizontal Scroll */
+        .suit-gallery {
+            background: rgba(135, 206, 235, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 2px solid #87ceeb;
+            display: flex;
+            gap: 0.8rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            color: #87ceeb;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .suit-thumbnail {
+            padding: 0.8rem 1rem;
+            background: rgba(135, 206, 235, 0.1);
+            border: 2px solid #87ceeb;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: #87ceeb;
+            font-weight: 600;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            min-width: 120px;
+        }
+
+        .suit-thumbnail:hover {
+            background: rgba(135, 206, 235, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .suit-thumbnail.active {
+            background: rgba(135, 206, 235, 0.3);
+            box-shadow: 0 0 12px #87ceeb;
+        }
+
+        /* Armor Display - Touch Enabled */
+        .armor-display {
+            background: rgba(135, 206, 235, 0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid #87ceeb;
+            text-align: center;
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .touch-instruction {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            color: #87ceeb;
+            opacity: 0.7;
+        }
+
+        .body-container {
+            width: 320px;
+            height: 420px;
+            margin: 0 auto;
+            position: relative;
+            transition: transform 0.1s ease;
+            cursor: grab;
+        }
+
+        .body-container:active {
+            cursor: grabbing;
+        }
+
+        /* REAL HUMAN BODY WITH DETAILED ANATOMY */
+        .human-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 50% 20%, #3a3a3a 0%, #2a2a2a 100%);
+            border-radius: 40% 40% 30% 30%;
+            border: 3px solid #87ceeb;
+            overflow: hidden;
+        }
+
+        /* Detailed Head */
+        .head {
+            position: absolute;
+            top: 3%;
+            left: 35%;
+            width: 30%;
+            height: 14%;
+            background: #4a4a4a;
+            border-radius: 50%;
+            border: 2px solid #87ceeb;
+            z-index: 1;
+        }
+
+        .face {
+            position: absolute;
+            top: 20%;
+            left: 25%;
+            width: 50%;
+            height: 40%;
+            background: #5a5a5a;
+            border-radius: 40%;
+        }
+
+        /* Detailed Torso with Muscles */
+        .torso {
+            position: absolute;
+            top: 17%;
+            left: 25%;
+            width: 50%;
+            height: 32%;
+            background: 
+                radial-gradient(ellipse at 30% 40%, #4a4a4a 0%, #3a3a3a 100%),
+                linear-gradient(45deg, #444 0%, #555 100%);
+            border-radius: 25px;
+            border: 2px solid #87ceeb;
+            z-index: 1;
+        }
+
+        .chest-muscle {
+            position: absolute;
+            top: 15%;
+            left: 20%;
+            width: 60%;
+            height: 25%;
+            background: #5a5a5a;
+            border-radius: 15px;
+        }
+
+        .abs {
+            position: absolute;
+            bottom: 15%;
+            left: 25%;
+            width: 50%;
+            height: 30%;
+            background: 
+                repeating-linear-gradient(
+                    to bottom,
+                    #5a5a5a,
+                    #5a5a5a 8%,
+                    #4a4a4a 8%,
+                    #4a4a4a 16%
+                );
+            border-radius: 8px;
+        }
+
+        /* Detailed Arms with Muscles */
+        .arm {
+            position: absolute;
+            width: 14%;
+            height: 38%;
+            background: 
+                radial-gradient(ellipse at 50% 30%, #4a4a4a 0%, #3a3a3a 100%);
+            border: 2px solid #87ceeb;
+            border-radius: 20px;
+            z-index: 1;
+        }
+
+        .arm-left {
+            top: 17%;
+            left: 8%;
+            transform: rotate(15deg);
+        }
+
+        .arm-right {
+            top: 17%;
+            right: 8%;
+            transform: rotate(-15deg);
+        }
+
+        .bicep {
+            position: absolute;
+            top: 25%;
+            left: 20%;
+            width: 60%;
+            height: 25%;
+            background: #5a5a5a;
+            border-radius: 10px;
+        }
+
+        /* Detailed Legs with Muscles */
+        .leg {
+            position: absolute;
+            width: 16%;
+            height: 42%;
+            background: 
+                radial-gradient(ellipse at 50% 30%, #4a4a4a 0%, #3a3a3a 100%);
+            border: 2px solid #87ceeb;
+            border-radius: 15px;
+            z-index: 1;
+        }
+
+        .leg-left {
+            top: 49%;
+            left: 30%;
+            transform: rotate(5deg);
+        }
+
+        .leg-right {
+            top: 49%;
+            right: 30%;
+            transform: rotate(-5deg);
+        }
+
+        .thigh {
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 60%;
+            height: 30%;
+            background: #5a5a5a;
+            border-radius: 12px;
+        }
+
+        /* REAL IRON MAN ARMOR - DETAILED & REALISTIC */
+        
+        /* Mark III - Classic Detailed Armor */
+        .mark3-helmet {
+            position: absolute;
+            top: 3%;
+            left: 30%;
+            width: 40%;
+            height: 14%;
+            background: 
+                linear-gradient(135deg, #ffd700 0%, #b8860b 30%, #daa520 70%, #ffd700 100%);
+            clip-path: polygon(
+                0% 0%, 100% 0%, 
+                90% 40%, 95% 60%, 
+                100% 100%, 0% 100%,
+                10% 60%, 5% 40%
+            );
+            border: 3px solid #ff6b00;
+            z-index: 10;
+            box-shadow: 
+                inset 0 0 20px rgba(255, 215, 0, 0.5),
+                0 0 15px rgba(255, 107, 0, 0.3);
+        }
+
+        .mark3-faceplate {
+            position: absolute;
+            top: 25%;
+            left: 25%;
+            width: 50%;
+            height: 40%;
+            background: #1a1a1a;
+            border: 2px solid #ff6b00;
+            border-radius: 10px;
+            z-index: 11;
+        }
+
+        .mark3-chest {
+            position: absolute;
+            top: 17%;
+            left: 25%;
+            width: 50%;
+            height: 32%;
+            background: 
+                radial-gradient(circle at 30% 40%, #ff4444 0%, #cc0000 50%, #8b0000 100%),
+                linear-gradient(135deg, #cc0000 0%, #ff4444 100%);
+            border: 3px solid #ffd700;
+            border-radius: 25px;
+            z-index: 9;
+            box-shadow: 
+                inset 0 0 25px rgba(255, 68, 68, 0.6),
+                0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .mark3-arc {
+            position: absolute;
+            top: 35%;
+            left: 45%;
+            width: 10%;
+            height: 8%;
+            background: 
+                radial-gradient(circle, #00ffff 0%, #0088ff 50%, #00ffff 100%);
+            border-radius: 50%;
+            animation: reactorPulse 2s infinite;
+            box-shadow: 
+                0 0 20px #00ffff,
+                0 0 40px #0088ff;
+            z-index: 12;
+            border: 2px solid #ffffff;
+        }
+
+        .mark3-shoulder {
+            position: absolute;
+            width: 12%;
+            height: 8%;
+            background: 
+                linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+            border: 2px solid #ff6b00;
+            border-radius: 50%;
+            z-index: 8;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .mark3-shoulder-left { top: 18%; left: 20%; }
+        .mark3-shoulder-right { top: 18%; right: 20%; }
+
+        .mark3-arm-armor {
+            position: absolute;
+            width: 12%;
+            height: 35%;
+            background: 
+                linear-gradient(135deg, #ffd700 0%, #ff6b00 100%);
+            border: 2px solid #cc0000;
+            border-radius: 18px;
+            z-index: 7;
+        }
+
+        .mark3-arm-armor-left { top: 20%; left: 10%; transform: rotate(15deg); }
+        .mark3-arm-armor-right { top: 20%; right: 10%; transform: rotate(-15deg); }
+
+        .mark3-leg-armor {
+            position: absolute;
+            width: 14%;
+            height: 38%;
+            background: 
+                linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+            border: 2px solid #ff6b00;
+            border-radius: 15px;
+            z-index: 6;
+        }
+
+        .mark3-leg-armor-left { top: 51%; left: 32%; transform: rotate(5deg); }
+        .mark3-leg-armor-right { top: 51%; right: 32%; transform: rotate(-5deg); }
+
+        /* Mark LXXXV - Nanotech Armor */
+        .mark85-helmet {
+            position: absolute;
+            top: 3%;
+            left: 30%;
+            width: 40%;
+            height: 14%;
+            background: 
+                linear-gradient(135deg, #ff4444 0%, #ff6b00 30%, #ffd700 70%, #ff4444 100%);
+            clip-path: polygon(
+                0% 0%, 100% 0%,
+                92% 35%, 96% 55%,
+                100% 100%, 0% 100%,
+                8% 55%, 4% 35%
+            );
+            border: 3px solid #87ceeb;
+            z-index: 10;
+            box-shadow: 
+                inset 0 0 25px rgba(255, 68, 68, 0.6),
+                0 0 20px rgba(135, 206, 235, 0.5);
+        }
+
+        .mark85-faceplate {
+            position: absolute;
+            top: 25%;
+            left: 25%;
+            width: 50%;
+            height: 40%;
+            background: #1a1a1a;
+            border: 2px solid #87ceeb;
+            border-radius: 12px;
+            z-index: 11;
+        }
+
+        .mark85-chest {
+            position: absolute;
+            top: 17%;
+            left: 25%;
+            width: 50%;
+            height: 32%;
+            background: 
+                radial-gradient(circle at 30% 40%, #ff6b00 0%, #ff4444 50%, #cc0000 100%),
+                linear-gradient(135deg, #ff4444 0%, #ffd700 50%, #ff6b00 100%);
+            border: 3px solid #87ceeb;
+            border-radius: 30px;
+            z-index: 9;
+            box-shadow: 
+                inset 0 0 30px rgba(255, 107, 0, 0.7),
+                0 0 25px rgba(135, 206, 235, 0.6);
+        }
+
+        .mark85-arc {
+            position: absolute;
+            top: 35%;
+            left: 45%;
+            width: 12%;
+            height: 10%;
+            background: 
+                radial-gradient(circle, #87ceeb 0%, #4682b4 50%, #87ceeb 100%);
+            border-radius: 50%;
+            animation: reactorPulse 1s infinite;
+            box-shadow: 
+                0 0 25px #87ceeb,
+                0 0 50px #4682b4;
+            z-index: 12;
+            border: 2px solid #ffffff;
+        }
+
+        /* REAL SPIDER-MAN SUITS - DETAILED & REALISTIC */
+
+        /* TASM Suit - Modern Detailed */
+        .tasm-mask {
+            position: absolute;
+            top: 3%;
+            left: 30%;
+            width: 40%;
+            height: 14%;
+            background: 
+                linear-gradient(135deg, #cc0000 0%, #8b0000 30%, #cc0000 70%, #8b0000 100%);
+            clip-path: polygon(
+                0% 0%, 100% 0%,
+                90% 45%, 94% 65%,
+                100% 100%, 0% 100%,
+                10% 65%, 6% 45%
+            );
+            border: 3px solid #0000ff;
+            z-index: 10;
+            box-shadow: 
+                inset 0 0 20px rgba(204, 0, 0, 0.6),
+                0 0 15px rgba(0, 0, 255, 0.4);
+        }
+
+        .tasm-lens {
+            position: absolute;
+            top: 25%;
+            width: 12%;
+            height: 6%;
+            background: 
+                radial-gradient(ellipse, #87ceeb 0%, #4682b4 100%);
+            border-radius: 50%;
+            animation: lensGlow 3s infinite;
+            box-shadow: 0 0 15px #87ceeb;
+            z-index: 11;
+            border: 1px solid #ffffff;
+        }
+
+        .tasm-lens-left { left: 32%; }
+        .tasm-lens-right { right: 32%; }
+
+        .tasm-chest {
+            position: absolute;
+            top: 17%;
+            left: 25%;
+            width: 50%;
+            height: 32%;
+            background: 
+                linear-gradient(135deg, #cc0000 0%, #8b0000 100%);
+            border: 3px solid #0000ff;
+            border-radius: 25px;
+            z-index: 9;
+            box-shadow: 
+                inset 0 0 25px rgba(204, 0, 0, 0.5),
+                0 0 20px rgba(0, 0, 255, 0.3);
+        }
+
+        .tasm-logo {
+            position: absolute;
+            top: 30%;
+            left: 40%;
+            width: 20%;
+            height: 12%;
+            background: #0000ff;
+            clip-path: polygon(
+                50% 0%, 85% 25%, 85% 75%, 
+                50% 100%, 15% 75%, 15% 25%
+            );
+            border: 2px solid #ffffff;
+            z-index: 10;
+            box-shadow: 0 0 10px #0000ff;
+        }
+
+        .tasm-web {
+            position: absolute;
+            width: 3px;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent,
+                    transparent 10px,
+                    #ffffff 10px,
+                    #ffffff 20px
+                );
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.4;
+            z-index: 8;
+        }
+
+        @keyframes reactorPulse {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1);
+                box-shadow: 
+                    0 0 20px currentColor,
+                    0 0 40px currentColor;
+            }
+            50% { 
+                opacity: 0.8; 
+                transform: scale(1.1);
+                box-shadow: 
+                    0 0 30px currentColor,
+                    0 0 60px currentColor;
+            }
+        }
+
+        @keyframes lensGlow {
+            0%, 100% { 
+                opacity: 0.9; 
+                box-shadow: 0 0 12px #87ceeb;
+            }
+            50% { 
+                opacity: 1; 
+                box-shadow: 0 0 20px #87ceeb, 0 0 30px #4682b4;
+            }
+        }
+
+        .suit-name {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            color: #87ceeb;
+            text-shadow: 0 0 8px #87ceeb;
+            text-transform: uppercase;
+        }
+
+        /* Bottom Section */
+        .bottom-section {
+            background: rgba(135, 206, 235, 0.05);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 2px solid #87ceeb;
+        }
+
+        .ai-interface {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .ai-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            color: #87ceeb;
+            text-transform: uppercase;
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: center;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.6rem 1.2rem;
+            background: rgba(135, 206, 235, 0.1);
+            border: 1px solid #87ceeb;
+            color: #87ceeb;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.7rem;
+        }
+
+        .action-btn:hover {
+            background: #87ceeb;
+            color: #000;
+        }
+
+        .ai-message {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #87ceeb;
+            background: rgba(135, 206, 235, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid #87ceeb;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .conversation-history {
+            max-height: 100px;
+            overflow-y: auto;
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        .suit-specialties {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+            text-align: center;
+        }
+
+        .specialty {
+            background: rgba(135, 206, 235, 0.1);
+            padding: 0.8rem;
+            border-radius: 6px;
+            border: 1px solid #87ceeb;
+        }
+
+        .specialty-icon {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .specialty-name {
+            font-size: 0.8rem;
+            margin-bottom: 0.2rem;
+            color: #87ceeb;
+        }
+
+        .specialty-status {
+            font-size: 0.7rem;
+            color: #87ceeb;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Entrance Screen -->
+    <div id="entrance-screen">
+        <div class="app-title">STARK ARMORY X</div>
+        <div class="mode-selector">
+            <button class="mode-btn ironman-btn" onclick="enterMode('ironman')">
+                ⚡ IRON MAN MODE
+            </button>
+            <button class="mode-btn spiderman-btn" onclick="enterMode('spiderman')">
+                🕷️ SPIDER-MAN MODE
+            </button>
+        </div>
+        <div class="welcome-message">
+            "Welcome to your personal armory, Rohan Sir. Your suits await your command."
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container">
+        <!-- Iron Man Mode -->
+        <div id="ironman-mode" class="mode-screen">
+            <!-- Top Section -->
+            <div class="top-section">
+                <div class="mode-title">IRON MAN ARMORY</div>
+                <button class="switch-mode-btn" onclick="switchMode('spiderman')">
+                    🕷️ Switch to Spider-Man Mode
+                </button>
+                <div class="personal-message">
+                    "Rohan Sir - suit up and show them what real power looks like!"
+                </div>
+                
+                <!-- Voice Control Section -->
+                <div class="voice-control-section">
+                    <div class="voice-control-group">
+                        <div class="voice-control-title">YOUR VOICE COMMANDS</div>
+                        <button class="mic-btn" id="mic-btn" onclick="toggleMicrophone()">
+                            🎤 MIC OFF
+                        </button>
+                        <div class="voice-status" id="voice-status">Ready for commands</div>
+                    </div>
+                    
+                    <div class="voice-control-group">
+                        <div class="voice-control-title">AI VOICE RESPONSE</div>
+                        <button class="ai-voice-btn" id="ai-voice-btn" onclick="toggleAIVoice()">
+                            🔊 AI VOICE OFF
+                        </button>
+                        <div class="voice-status" id="ai-status">Voice response disabled</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Section - Vertical Layout -->
+            <div class="middle-section">
+                <!-- Suit Gallery - Horizontal Scroll -->
+                <div class="suit-gallery">
+                    <div class="gallery-title">SELECT ARMOR:</div>
+                    <div class="suit-thumbnail active" onclick="selectSuit('mark3')">MARK III</div>
+                    <div class="suit-thumbnail" onclick="selectSuit('mark85')">MARK LXXXV</div>
+                    <div class="suit-thumbnail" onclick="selectSuit('iron-spider')">IRON SPIDER</div>
+                    <div class="suit-thumbnail" onclick="selectSuit('dragonfire')">DRAGONFIRE</div>
+                </div>
+
+                <!-- Armor Display with Touch -->
+                <div class="armor-display">
+                    <div class="touch-instruction">👆 Drag to Rotate Armor</div>
+                    <div class="body-container" id="ironman-body">
+                        <!-- Human Body Base -->
+                        <div class="human-body">
+                            <div class="head">
+                                <div class="face"></div>
+                            </div>
+                            <div class="torso">
+                                <div class="chest-muscle"></div>
+                                <div class="abs"></div>
+                            </div>
+                            <div class="arm arm-left">
+                                <div class="bicep"></div>
+                            </div>
+                            <div class="arm arm-right">
+                                <div class="bicep"></div>
+                            </div>
+                            <div class="leg leg-left">
+                                <div class="thigh"></div>
+                            </div>
+                            <div class="leg leg-right">
+                                <div class="thigh"></div>
+                            </div>
+                            
+                            <!-- Iron Man Armor will be dynamically added here -->
+                        </div>
+                    </div>
+                    <div class="suit-name" id="ironman-suit-name">MARK III - CLASSIC ARMOR</div>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="bottom-section">
+                <!-- AI Interface -->
+                <div class="ai-interface">
+                    <div class="ai-title">J.A.R.V.I.S. - ADVANCED COMBAT AI</div>
+                    <div class="voice-controls">
+                        <button class="action-btn" onclick="activateSystem('diagnostic')">
+                            🛠️ DIAGNOSTIC
+                        </button>
+                        <button class="action-btn" onclick="activateSystem('weapons')">
+                            💥 WEAPONS CHECK
+                        </button>
+                        <button class="action-btn" onclick="activateSystem('flight')">
+                            🚀 FLIGHT TEST
+                        </button>
+                        <button class="action-btn" onclick="activateSystem('emergency')">
+                            🚨 EMERGENCY
+                        </button>
+                    </div>
+                    <div class="ai-message" id="jarvis-message">
+                        Rohan Sir - the Mark III is locked and loaded. All systems operational. Ready for deployment.
+                    </div>
+                    <div class="conversation-history" id="jarvis-history"></div>
+                </div>
+
+                <!-- Suit Specialties -->
+                <div class="suit-specialties">
+                    <div class="specialty">
+                        <div class="specialty-icon">⚡</div>
+                        <div class="specialty-name">REPULSORS</div>
+                        <div class="specialty-status" id="repulsors-status">100%</div>
+                    </div>
+                    <div class="specialty">
+                        <div class="specialty-icon">🚀</div>
+                        <div class="specialty-name">FLIGHT</div>
+                        <div class="specialty-status" id="flight-status">READY</div>
+                    </div>
+                    <div class="specialty">
+                        <div class="specialty-icon">🎯</div>
+                        <div class="specialty-name">TARGETING</div>
+                        <div class="specialty-status" id="targeting-status">ONLINE</div>
+                    </div>
+                    <div class="specialty">
+                        <div class="specialty-icon">🛡️</div>
+                        <div class="specialty-name">SHIELDS</div>
+                        <div class="specialty-status" id="shields-status">100%</div>
+                    </div>
+                    <div class="specialty">
+                        <div class="specialty-icon">💥</div>
+                        <div class="specialty-name">POWER</div>
+                        <div class="specialty-status" id="power-status">98%</div>
+                    </div>
+                    <div class="specialty">
+                        <div class="specialty-icon">🔧</div>
+                        <div class="specialty-name">SYSTEMS</div>
+                        <div class="specialty-status" id="systems-status">OPTIMAL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spider-Man Mode -->
+        <div id="spiderman-mode" class="mode-screen" style="display: none;">
+            <!-- Top Section -->
+            <div class="top-section">
+                <div class="mode-title">SPIDER-MAN ARMORY</div>
+                <button class="switch-mode-btn" onclick="switchMode('ironman')">
+                    ⚡ Switch to Iron Man Mode
+                </button>
+                <div class="personal-message">
+                    "Hey Rohan! Ready to make the city our playground? 😉"
+                </div>
+                
+                <!-- Voice Control Section -->
+                <div class="voice-control-section">
+                    <div class="voice-control-group">
+                        <div class="voice-control-title">YOUR VOICE COMMANDS</div>
+                        <button class="mic-btn" id="spiderman-mic-btn" onclick="toggleMicrophone()">
+                            🎤 MIC OFF
+                        </button>
+                        <div class="voice-status" id="spiderman-voice-status">Ready for commands</div>
+                    </div>
+                    
+                    <div class="voice-control-group">
+                        <div class="voice-control-title">AI VOICE RESPONSE</div>
+                        <button class="ai-voice-btn" id="spiderman-ai-voice-btn" onclick="toggleAIVoice()">
+                            🔊 AI VOICE OFF
+                        </button>
+                        <div class="voice-status" id="spiderman-ai-status">Voice response disabled</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Section - Vertical Layout -->
+            <div class="middle-section">
+                <!-- Suit Gallery - Horizontal Scroll -->
+                <div class="suit-gallery">
+                    <div class="gallery-title">SELECT SUIT:</div>
+                    <div class="suit-thumbnail active" onclick="selectSuit('tasm')">TASM</div>
+                    <div class="suit-thumbnail" onclick="selectSuit('classic')">CLASSIC</div>
+                    <div class="suit-thumbnail" onclick="selectSuit('venom')">VENOM</div>
+                    <div class="suit-thumbnail" onclick="selectSuit('night-stalker')">NIGHT STALKER</div>
+                </div>
+
+                <!-- Armor Display with Touch -->
+                <div class="armor-display">
+                    <div class="touch-instruction">👆 Drag to Rotate Suit</div>
+                    <div class="body-container" id="spiderman-body">
+                        <!-- Human Body Base -->
+                        <div class="human-body">
+                            <div class="head">
+                                <div class="face"></div>
+                            </div>
+                            <div class="torso">
+                                <div class="chest-muscle"></div>
+                                <div class="abs"></div>
+                            </div>
+                            <div class="arm arm-left">
+                                <div class="bicep"></div>
+                            </div>
+                            <div class="arm arm-right">
+                                <div class="bicep"></div>
+                            </div>
+                            <div class="leg leg-left">
+                                <div class="thigh"></div>
+                            </div>
+                            <div class="leg leg-right">
+                                <div class="thigh"></div>
+                            </div>
+                            
+                            <!-- Spider-Man Suit will be dynamically added here -->
+                        </div>
+                    </div>
+                    <div class="suit-name" id="spiderman-suit-name">TASM SUIT - ADVANCED</div>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="bottom-section">
+                <!-- AI Interface -->
+                <div class="ai-interface">
+                    <div class="ai-title">K.A.R.E.N. - ADVANCED TACTICAL AI</div>
+                    <div class="voice-controls">
+                        <button class="action-btn" onclick="activateSystem('spider-sense')">
+                            🕷️ SPIDER-SENSE
+                        </button>
+                        <button class="action-btn" onclick="activateSystem('web-swing')">
+                            🕸️ WEB TEST
+                        </button>
+                        <button class="action-btn" onclick="activateSystem('stealth')">
+                            🌙 STEALTH MODE
+                        </button>
+                        <button class="action-btn" onclick="activateSystem('emergency')">
+                            🚨 EMERGENCY
+                        </button>
+                    </div>
+                    <div class="ai-message" id="karen-message">
+                        Wow Rohan! That TASM suit looks absolutely incredible on you! All systems are go for some serious web-slinging action!
+                    </div>
+                    <div class="conversation-history" id="karen-history"></div>
+                </div>
+
+                <!-- Suit Specialties -->
+                <div class="suit-specialties">
+                    <div class="specialty">
+                        <div class="specialty-icon">🕸️</div>
+                        <div class="specialty-name">WEB FLUID</div>
+                        <div class="specialty-status" id="web-status">100%</div>
+                    </div>
+                    <div class="specialty">
+                        <div class="specialty-icon">✨</div>
+                        <div class="specialty-name">SPIDER-SENSE</div>
+                        <div class="specialty-status" id="sense-status">ACTIVE</div>
+                    </div>
+                    <div class="specialty">
+                        <div class="specialty-icon">🏙️</div>
+                        <div class="specialty-name">AGILITY</div>
+                        <div class="specialty-status" id="agility-status">MAX</div>
+                    </div>
+                    <div class="specialty">
+                        <div class="specialty-icon">🌙</div>
+                        <div class="specialty-name">STEALTH</div>
+                        <div class="specialty-status" id="stealth-status">READY</div>
+                    </div>
+                    <div class="specialty">
+                        <div class="specialty-icon">🏃</div>
+                        <div class="specialty-name">SPEED</div>
+                        <div class="specialty-status" id="speed-status">PEAK</div>
+                    </div>
+                    <div class="specialty">
+                        <div class="specialty-icon">💪</div>
+                        <div class="specialty-name">STRENGTH</div>
+                        <div class="specialty-status" id="strength-status">15 TONS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SIMPLIFIED VOICE CONTROL SYSTEM
+        class VoiceControlSystem {
+            constructor() {
+                this.speechSynth = window.speechSynthesis;
+                this.recognition = null;
+                this.isListening = false;
+                this.isAIVoiceEnabled = false;
+                this.currentMode = 'ironman';
+                
+                this.initializeSpeechRecognition();
+                this.loadPreferences();
+            }
+
+            initializeSpeechRecognition() {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                
+                if (SpeechRecognition) {
+                    this.recognition = new SpeechRecognition();
+                    this.recognition.continuous = false; // Only listen when activated
+                    this.recognition.interimResults = false;
+                    this.recognition.lang = 'en-US';
+                    
+                    this.recognition.onstart = () => {
+                        this.updateMicButton(true);
+                        this.updateVoiceStatus('Listening... Speak now');
+                    };
+                    
+                    this.recognition.onend = () => {
+                        this.updateMicButton(false);
+                        this.updateVoiceStatus('Ready for commands');
+                    };
+                    
+                    this.recognition.onresult = (event) => {
+                        const transcript = event.results[0][0].transcript;
+                        this.processVoiceCommand(transcript);
+                    };
+                    
+                    this.recognition.onerror = (event) => {
+                        console.error('Speech recognition error:', event.error);
+                        this.updateMicButton(false);
+                        this.updateVoiceStatus('Error: ' + event.error);
+                    };
+                } else {
+                    console.warn('Speech recognition not supported');
+                    this.updateVoiceStatus('Voice commands not supported');
+                }
+            }
+
+            loadPreferences() {
+                const saved = localStorage.getItem('voicePreferences');
+                if (saved) {
+                    const prefs = JSON.parse(saved);
+                    this.isAIVoiceEnabled = prefs.aiVoiceEnabled || false;
+                    this.updateAIVoiceButton();
+                }
+            }
+
+            savePreferences() {
+                const prefs = {
+                    aiVoiceEnabled: this.isAIVoiceEnabled
+                };
+                localStorage.setItem('voicePreferences', JSON.stringify(prefs));
+            }
+
+            toggleMicrophone() {
+                if (!this.recognition) {
+                    this.showMessage("Voice commands not supported in this browser");
+                    return;
+                }
+
+                if (this.isListening) {
+                    this.recognition.stop();
+                    this.isListening = false;
+                } else {
+                    try {
+                        this.recognition.start();
+                        this.isListening = true;
+                    } catch (error) {
+                        console.error('Failed to start recognition:', error);
+                        this.updateVoiceStatus('Error starting microphone');
+                    }
+                }
+            }
+
+            toggleAIVoice() {
+                this.isAIVoiceEnabled = !this.isAIVoiceEnabled;
+                this.updateAIVoiceButton();
+                this.savePreferences();
+                
+                if (this.isAIVoiceEnabled) {
+                    this.showMessage("AI voice response enabled");
+                } else {
+                    this.speechSynth.cancel(); // Stop any ongoing speech
+                    this.showMessage("AI voice response disabled");
+                }
+            }
+
+            updateMicButton(listening) {
+                const micBtn = document.getElementById(this.currentMode === 'ironman' ? 'mic-btn' : 'spiderman-mic-btn');
+                if (micBtn) {
+                    if (listening) {
+                        micBtn.innerHTML = '🔴 MIC ON';
+                        micBtn.classList.add('listening');
+                    } else {
+                        micBtn.innerHTML = '🎤 MIC OFF';
+                        micBtn.classList.remove('listening');
+                    }
+                }
+            }
+
+            updateAIVoiceButton() {
+                const aiBtn = document.getElementById(this.currentMode === 'ironman' ? 'ai-voice-btn' : 'spiderman-ai-voice-btn');
+                const status = document.getElementById(this.currentMode === 'ironman' ? 'ai-status' : 'spiderman-ai-status');
+                
+                if (aiBtn && status) {
+                    if (this.isAIVoiceEnabled) {
+                        aiBtn.innerHTML = '🔊 AI VOICE ON';
+                        aiBtn.classList.add('active');
+                        status.textContent = 'Voice response enabled';
+                    } else {
+                        aiBtn.innerHTML = '🔇 AI VOICE OFF';
+                        aiBtn.classList.remove('active');
+                        status.textContent = 'Voice response disabled';
+                    }
+                }
+            }
+
+            updateVoiceStatus(message) {
+                const status = document.getElementById(this.currentMode === 'ironman' ? 'voice-status' : 'spiderman-voice-status');
+                if (status) {
+                    status.textContent = message;
+                }
+            }
+
+            processVoiceCommand(transcript) {
+                const command = transcript.toLowerCase().trim();
+                this.addToHistory('user', command);
+                
+                let response = this.generateResponse(command);
+                this.showMessage(response.message);
+                
+                if (this.isAIVoiceEnabled) {
+                    this.speakResponse(response.message);
+                }
+                
+                if (response.action) {
+                    response.action();
+                }
+            }
+
+            generateResponse(command) {
+                // Simple command matching
+                if (command.includes('hey jarvis') || command.includes('jarvis') || 
+                    command.includes('hey karen') || command.includes('karen')) {
+                    return {
+                        message: this.currentMode === 'ironman' ? 
+                            "At your service, Sir. How may I assist you?" :
+                            "Hey there! Karen here, ready to help!",
+                        action: null
+                    };
+                }
+
+                if (command.includes('activate') || command.includes('select') || command.includes('switch')) {
+                    const suits = {
+                        ironman: ['mark iii', 'mark 3', 'mark lxxxv', 'mark 85', 'iron spider', 'dragonfire'],
+                        spiderman: ['tasm', 'classic', 'venom', 'night stalker']
+                    };
+                    
+                    const currentSuits = suits[this.currentMode];
+                    const selectedSuit = currentSuits.find(suit => command.includes(suit));
+                    
+                    if (selectedSuit) {
+                        const suitMap = {
+                            'mark iii': 'mark3', 'mark 3': 'mark3',
+                            'mark lxxxv': 'mark85', 'mark 85': 'mark85',
+                            'iron spider': 'iron-spider',
+                            'dragonfire': 'dragonfire',
+                            'tasm': 'tasm',
+                            'classic': 'classic', 
+                            'venom': 'venom',
+                            'night stalker': 'night-stalker'
+                        };
+                        
+                        return {
+                            message: `Activating ${selectedSuit}...`,
+                            action: () => selectSuit(suitMap[selectedSuit])
+                        };
+                    }
+                }
+
+                if (command.includes('status') || command.includes('diagnostic')) {
+                    return {
+                        message: this.currentMode === 'ironman' ?
+                            "All systems operational. Power at 98%. Weapons systems ready." :
+                            "All systems go! Web fluid full. Spider-sense active and ready!",
+                        action: null
+                    };
+                }
+
+                if (command.includes('weapons') || command.includes('arm')) {
+                    return {
+                        message: this.currentMode === 'ironman' ?
+                            "Weapons systems armed and ready. Repulsors charged." :
+                            "Web shooters primed and ready for action!",
+                        action: null
+                    };
+                }
+
+                if (command.includes('flight') || command.includes('fly')) {
+                    return {
+                        message: this.currentMode === 'ironman' ?
+                            "Flight systems engaged. Thrusters at 100%." :
+                            "Ready for some web-swinging through the city!",
+                        action: null
+                    };
+                }
+
+                // Default response
+                return {
+                    message: this.currentMode === 'ironman' ?
+                        "Command not recognized, Sir. Try 'activate suit', 'status report', or 'weapons check'." :
+                        "I didn't quite get that! Try 'activate suit', 'status', or 'web test'.",
+                    action: null
+                };
+            }
+
+            speakResponse(text) {
+                if (this.speechSynth.speaking) {
+                    this.speechSynth.cancel();
+                }
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Voice settings based on mode
+                if (this.currentMode === 'ironman') {
+                    utterance.rate = 0.9;
+                    utterance.pitch = 0.8;
+                } else {
+                    utterance.rate = 1.1;
+                    utterance.pitch = 1.2;
+                }
+
+                this.speechSynth.speak(utterance);
+            }
+
+            showMessage(message) {
+                const messageElement = document.getElementById(this.currentMode === 'ironman' ? 'jarvis-message' : 'karen-message');
+                if (messageElement) {
+                    messageElement.textContent = message;
+                }
+            }
+
+            addToHistory(speaker, message) {
+                const historyElement = document.getElementById(this.currentMode === 'ironman' ? 'jarvis-history' : 'karen-history');
+                if (historyElement) {
+                    const entry = document.createElement('div');
+                    entry.innerHTML = `<strong>${speaker}:</strong> ${message} <em>${new Date().toLocaleTimeString()}</em>`;
+                    historyElement.appendChild(entry);
+                    historyElement.scrollTop = historyElement.scrollHeight;
+                }
+            }
+
+            setMode(mode) {
+                this.currentMode = mode;
+                this.updateAIVoiceButton();
+                this.updateVoiceStatus('Ready for commands');
+            }
+        }
+
+        // Initialize voice control system
+        const voiceSystem = new VoiceControlSystem();
+
+        // Global functions for HTML buttons
+        function toggleMicrophone() {
+            voiceSystem.toggleMicrophone();
+        }
+
+        function toggleAIVoice() {
+            voiceSystem.toggleAIVoice();
+        }
+
+        // Existing global variables and functions
+        let currentMode = 'ironman';
+        let currentSuit = 'mark3';
+        let isDragging = false;
+        let startX, startY, currentX, currentY;
+        let rotationX = 0;
+        let rotationY = 0;
+
+        function enterMode(mode) {
+            document.getElementById('entrance-screen').style.display = 'none';
+            document.getElementById('app-container').style.display = 'block';
+            switchMode(mode);
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            voiceSystem.setMode(mode);
+            
+            document.getElementById('ironman-mode').style.display = mode === 'ironman' ? 'block' : 'none';
+            document.getElementById('spiderman-mode').style.display = mode === 'spiderman' ? 'block' : 'none';
+            
+            if (voiceSystem.speechSynth.speaking) {
+                voiceSystem.speechSynth.cancel();
+            }
+            
+            // Reset rotation when switching modes
+            rotationX = 0;
+            rotationY = 0;
+            updateRotation();
+            
+            // Initialize drag rotation for new mode
+            setTimeout(() => {
+                initializeDragRotation();
+                selectSuit(currentSuit);
+            }, 100);
+        }
+
+        function selectSuit(suit) {
+            currentSuit = suit;
+            
+            // Update active thumbnail
+            document.querySelectorAll('.suit-thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update suit name and show message
+            const suitNames = {
+                ironman: {
+                    'mark3': 'MARK III - CLASSIC ARMOR',
+                    'mark85': 'MARK LXXXV - NANOTECH ARMOR',
+                    'iron-spider': 'IRON SPIDER - COSMIC ARMOR',
+                    'dragonfire': 'DRAGONFIRE - EXPERIMENTAL'
+                },
+                spiderman: {
+                    'tasm': 'TASM SUIT - MODERN DESIGN',
+                    'classic': 'CLASSIC SUIT - ICONIC',
+                    'venom': 'VENOM SUIT - SYMBIOTE',
+                    'night-stalker': 'NIGHT STALKER - STEALTH'
+                }
+            };
+            
+            const message = currentMode === 'ironman' ? 
+                `Mark ${suit === 'mark3' ? 'III' : suit === 'mark85' ? 'LXXXV' : suit.toUpperCase()} activated. All systems online.` :
+                `${suit.charAt(0).toUpperCase() + suit.slice(1)} suit engaged! Looking amazing!`;
+            
+            document.getElementById(currentMode === 'ironman' ? 'ironman-suit-name' : 'spiderman-suit-name').textContent = 
+                suitNames[currentMode][suit];
+            
+            voiceSystem.showMessage(message);
+            if (voiceSystem.isAIVoiceEnabled) {
+                voiceSystem.speakResponse(message);
+            }
+            
+            renderSuit(suit);
+        }
+
+        function activateSystem(system) {
+            let message = "";
+            
+            switch(system) {
+                case 'diagnostic':
+                    message = currentMode === 'ironman' ?
+                        "Running full diagnostic... All systems optimal. Power at 98%. Ready for deployment." :
+                        "System check complete! Everything's perfect. You're looking absolutely fantastic!";
+                    break;
+                case 'weapons':
+                    message = currentMode === 'ironman' ?
+                        "Weapons systems armed. Repulsors charged. Targeting systems online." :
+                        "Web shooters primed! Ready for some action!";
+                    break;
+                case 'flight':
+                    message = currentMode === 'ironman' ?
+                        "Flight systems engaged. Thrusters at 100%. Ready for takeoff." :
+                        "Ready to swing through the city! Let's go!";
+                    break;
+                case 'spider-sense':
+                    message = "Spider-sense activated! I'm detecting all kinds of possibilities around us!";
+                    break;
+                case 'web-swing':
+                    message = "Web fluid composition optimized! Ready for some serious web-slinging!";
+                    break;
+                case 'stealth':
+                    message = currentMode === 'ironman' ?
+                        "Stealth systems activated. Radar signature minimized." :
+                        "Stealth mode engaged! Perfect for those quiet missions...";
+                    break;
+                case 'emergency':
+                    message = "EMERGENCY PROTOCOL ACTIVATED! All systems at maximum readiness!";
+                    break;
+            }
+            
+            voiceSystem.showMessage(message);
+            if (voiceSystem.isAIVoiceEnabled) {
+                voiceSystem.speakResponse(message);
+            }
+        }
+
+        // The rest of your existing functions (drag rotation, suit rendering, etc.) remain the same
+        function initializeDragRotation() {
+            const bodyContainer = document.getElementById(`${currentMode}-body`);
+            if (!bodyContainer) return;
+
+            bodyContainer.addEventListener('mousedown', startDrag);
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', stopDrag);
+
+            bodyContainer.addEventListener('touchstart', startDragTouch);
+            document.addEventListener('touchmove', dragTouch);
+            document.addEventListener('touchend', stopDrag);
+
+            bodyContainer.addEventListener('contextmenu', (e) => e.preventDefault());
+        }
+
+        function startDrag(e) {
+            isDragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            document.body.style.cursor = 'grabbing';
+        }
+
+        function startDragTouch(e) {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            e.preventDefault();
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            
+            currentX = e.clientX;
+            currentY = e.clientY;
+            
+            const deltaX = currentX - startX;
+            const deltaY = currentY - startY;
+            
+            rotationY += deltaX * 0.5;
+            rotationX += deltaY * 0.3;
+            
+            updateRotation();
+            
+            startX = currentX;
+            startY = currentY;
+        }
+
+        function dragTouch(e) {
+            if (!isDragging) return;
+            
+            currentX = e.touches[0].clientX;
+            currentY = e.touches[0].clientY;
+            
+            const deltaX = currentX - startX;
+            const deltaY = currentY - startY;
+            
+            rotationY += deltaX * 0.5;
+            rotationX += deltaY * 0.3;
+            
+            updateRotation();
+            
+            startX = currentX;
+            startY = currentY;
+            
+            e.preventDefault();
+        }
+
+        function stopDrag() {
+            isDragging = false;
+            document.body.style.cursor = 'default';
+        }
+
+        function updateRotation() {
+            const bodyContainer = document.getElementById(`${currentMode}-body`);
+            if (bodyContainer) {
+                bodyContainer.style.transform = `rotateY(${rotationY}deg) rotateX(${rotationX}deg)`;
+            }
+        }
+
+        function renderSuit(suit) {
+            const body = document.getElementById(`${currentMode}-body`);
+            const humanBody = body.querySelector('.human-body');
+            
+            const existingArmor = humanBody.querySelectorAll('.armor-element');
+            existingArmor.forEach(el => el.remove());
+            
+            if (currentMode === 'ironman') {
+                renderIronManSuit(suit, humanBody);
+            } else {
+                renderSpiderManSuit(suit, humanBody);
+            }
+        }
+
+        function renderIronManSuit(suit, container) {
+            switch(suit) {
+                case 'mark3':
+                    createArmorElement('mark3-helmet', container);
+                    createArmorElement('mark3-faceplate', container);
+                    createArmorElement('mark3-chest', container);
+                    createArmorElement('mark3-arc', container);
+                    createArmorElement('mark3-shoulder mark3-shoulder-left', container);
+                    createArmorElement('mark3-shoulder mark3-shoulder-right', container);
+                    createArmorElement('mark3-arm-armor mark3-arm-armor-left', container);
+                    createArmorElement('mark3-arm-armor mark3-arm-armor-right', container);
+                    createArmorElement('mark3-leg-armor mark3-leg-armor-left', container);
+                    createArmorElement('mark3-leg-armor mark3-leg-armor-right', container);
+                    break;
+                case 'mark85':
+                    createArmorElement('mark85-helmet', container);
+                    createArmorElement('mark85-faceplate', container);
+                    createArmorElement('mark85-chest', container);
+                    createArmorElement('mark85-arc', container);
+                    break;
+                case 'iron-spider':
+                    createArmorElement('mark85-helmet', container);
+                    createArmorElement('mark85-faceplate', container);
+                    createArmorElement('mark85-chest', container);
+                    createArmorElement('mark85-arc', container);
+                    break;
+                case 'dragonfire':
+                    createArmorElement('mark85-helmet', container);
+                    createArmorElement('mark85-faceplate', container);
+                    createArmorElement('mark85-chest', container);
+                    createArmorElement('mark85-arc', container);
+                    break;
+            }
+        }
+
+        function renderSpiderManSuit(suit, container) {
+            switch(suit) {
+                case 'tasm':
+                    createArmorElement('tasm-mask', container);
+                    createArmorElement('tasm-lens tasm-lens-left', container);
+                    createArmorElement('tasm-lens tasm-lens-right', container);
+                    createArmorElement('tasm-chest', container);
+                    createArmorElement('tasm-logo', container);
+                    createArmorElement('tasm-web', container);
+                    break;
+                case 'classic':
+                    createArmorElement('tasm-mask', container);
+                    createArmorElement('tasm-lens tasm-lens-left', container);
+                    createArmorElement('tasm-lens tasm-lens-right', container);
+                    createArmorElement('tasm-chest', container);
+                    createArmorElement('tasm-logo', container);
+                    createArmorElement('tasm-web', container);
+                    break;
+                case 'venom':
+                    createArmorElement('tasm-mask', container);
+                    createArmorElement('tasm-lens tasm-lens-left', container);
+                    createArmorElement('tasm-lens tasm-lens-right', container);
+                    createArmorElement('tasm-chest', container);
+                    createArmorElement('tasm-logo', container);
+                    createArmorElement('tasm-web', container);
+                    break;
+                case 'night-stalker':
+                    createArmorElement('tasm-mask', container);
+                    createArmorElement('tasm-lens tasm-lens-left', container);
+                    createArmorElement('tasm-lens tasm-lens-right', container);
+                    createArmorElement('tasm-chest', container);
+                    createArmorElement('tasm-logo', container);
+                    createArmorElement('tasm-web', container);
+                    break;
+            }
+        }
+
+        function createArmorElement(className, container) {
+            const element = document.createElement('div');
+            element.className = `${className} armor-element`;
+            container.appendChild(element);
+        }
+
+        // Initialize first suit and drag rotation
+        setTimeout(() => {
+            initializeDragRotation();
+            renderSuit('mark3');
+        }, 100);
+    </script>
+</body>
+                                                                                           </html>
